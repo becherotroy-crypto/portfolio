@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高江涛 · 个人影像与技术美学作品集</title>
+  <meta name="description" content="高江涛（数据科学与大数据技术）个人作品集——融合 AI 模型本地工程、程序化视听美学、复古桌面电影与地域文化视觉叙事。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-ambient="ink">
+  <!-- Subtle atmospheric layers -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="返回顶部">
+        <span class="brand-seal" aria-hidden="true">高</span>
+        <span class="brand-text">
+          <span class="brand-name">高江涛</span>
+          <span class="brand-sub">GAO JIANGTAO</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#works" class="nav-link">作品放映厅</a>
+        <a href="#craft" class="nav-link">创作理念</a>
+        <a href="#about" class="nav-link">关于作者</a>
+        <a href="#contact" class="nav-link">联系合作</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="email-pill copy-email-btn" data-email="2544476668@qq.com" title="点击复制邮箱地址">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="mono">2544476668@qq.com</span>
+          <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <!-- Left: Editorial Identity -->
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span class="mono">DATA SCIENCE × AUDIOVISUAL CREATION</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-name">高江涛</span>
+            <span class="hero-tagline">以数据与代码为笔，落墨成声画万象。</span>
+          </h1>
+
+          <p class="hero-lead">
+            <strong>数据科学与大数据技术</strong>专业创作者。热衷于探索人工智能、程序化生成与电影级视听语言的交汇点——从消费级显卡本地驱动的东方水墨语音画卷，到 60 帧复刻 2008 年深夜的桌面悬疑电影，再到 18 镜弧线串起的齐鲁风物。
+          </p>
+
+          <div class="hero-meta-tags">
+            <span class="meta-chip">数据科学与大数据技术</span>
+            <span class="meta-chip">本地 AI 推理与声音美学</span>
+            <span class="meta-chip">Screenlife 桌面电影</span>
+            <span class="meta-chip">动态视觉与节奏剪辑</span>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#works" class="btn btn-primary">
+              <span>进入作品放映厅</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7"></path>
+              </svg>
+            </a>
+            <button type="button" class="btn btn-ghost" id="heroOpenTheaterBtn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6,4 20,12 6,20"></polygon>
+              </svg>
+              <span>影院模式试映</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Cinema Reel Spotlight -->
+        <div class="hero-stage">
+          <div class="reel-frame" id="heroReelFrame">
+            <div class="reel-media-wrap">
+              <img
+                id="heroPosterImg"
+                src="assets/posters/shengmo-breeze-tts2.jpg"
+                alt="作品预览画面"
+                class="reel-poster"
+              />
+              <video
+                id="heroPreviewVideo"
+                class="reel-preview-video"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+              <div class="reel-scrim" aria-hidden="true"></div>
+
+              <div class="reel-top-bar">
+                <span class="reel-badge mono" id="heroBadge">NO.01 · AI 语音视觉志</span>
+                <span class="reel-spec mono" id="heroSpec">1920×1080 · 30FPS · 03:54</span>
+              </div>
+
+              <button type="button" class="reel-play-trigger" id="heroPlayTrigger" aria-label="在影院模式播放当前精选作品">
+                <span class="play-ring"></span>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="8,5 19,12 8,19"></polygon>
+                </svg>
+              </button>
+
+              <div class="reel-bottom-info">
+                <div>
+                  <h2 class="reel-title" id="heroReelTitle">《声墨画卷》Breeze TTS 2 本地声音美学</h2>
+                  <p class="reel-desc" id="heroReelDesc">全片人声与五声和声均由 RTX 4060 本地开源语音大模型落墨而成。</p>
+                </div>
+                <a href="#work-shengmo" class="reel-jump mono" id="heroJumpLink">查看详述 ↗</a>
+              </div>
+            </div>
+
+            <!-- Interactive Switcher Tabs -->
+            <div class="reel-switcher" role="tablist" aria-label="切换精选预览作品">
+              <button type="button" class="switcher-item is-active" data-hero-index="0" role="tab" aria-selected="true">
+                <span class="switcher-num mono">01</span>
+                <span class="switcher-text">
+                  <strong>声墨画卷</strong>
+                  <small>AI 语音 × 东方水墨 · 03:54</small>
+                </span>
+              </button>
+              <button type="button" class="switcher-item" data-hero-index="1" role="tab" aria-selected="false">
+                <span class="switcher-num mono">02</span>
+                <span class="switcher-text">
+                  <strong>2008·隔街陌生人</strong>
+                  <small>XP 桌面悬疑电影 · 05:00</small>
+                </span>
+              </button>
+              <button type="button" class="switcher-item" data-hero-index="2" role="tab" aria-selected="false">
+                <span class="switcher-num mono">03</span>
+                <span class="switcher-text">
+                  <strong>这里是山东</strong>
+                  <small>18镜圆弧匹配剪辑 · 00:19</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Curated Archival Metrics -->
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-value mono">03</span>
+              <span class="metric-label">完整收录影像作品</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value mono">09:13</span>
+              <span class="metric-label">总放映片长</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value mono">60 FPS</span>
+              <span class="metric-label">最高原生帧率规格</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works Screening Hall -->
+    <section class="section works-section" id="works">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-kicker mono">CURATED SCREENING HALL · 01 — 03</p>
+            <h2 class="section-title">作品放映厅</h2>
+            <p class="section-subtitle">
+              每一部作品均支持<strong>站内原画直播</strong>、<strong>影院暗房全屏</strong>与<strong>分镜时间戳跳转</strong>，点击下方任意精彩静帧即可直达对应瞬间。
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="按作品类型筛选">
+            <button type="button" class="filter-btn is-active" data-filter="all">全部作品 <span class="mono">3</span></button>
+            <button type="button" class="filter-btn" data-filter="ai">AI 技术美学</button>
+            <button type="button" class="filter-btn" data-filter="screenlife">桌面悬疑电影</button>
+            <button type="button" class="filter-btn" data-filter="culture">地域文化剪辑</button>
+          </div>
+        </div>
+
+        <div class="works-stack">
+          <!-- ==================== WORK 01: 声墨画卷 ==================== -->
+          <article class="work-showcase reveal" id="work-shengmo" data-category="ai" data-theme="ink">
+            <div class="work-top-meta">
+              <div class="work-index-group">
+                <span class="work-num mono">ARCHIVE 01</span>
+                <span class="work-category-pill pill-ink">AI 语音技术 × 新中式动态视觉</span>
+                <span class="playing-indicator" data-playing-for="video-shengmo">
+                  <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                  正在放映
+                </span>
+              </div>
+              <div class="work-specs mono">
+                <span>1920×1080 · 16:9</span>
+                <span>30 FPS</span>
+                <span>03:54</span>
+              </div>
+            </div>
+
+            <div class="work-main-grid">
+              <!-- Embedded Video Stage -->
+              <div class="work-media-col">
+                <div class="video-stage ratio-16-9" data-stage-id="video-shengmo">
+                  <video
+                    id="video-shengmo"
+                    class="work-video"
+                    controls
+                    preload="none"
+                    poster="assets/posters/shengmo-breeze-tts2.jpg"
+                    playsinline
+                  >
+                    <source src="assets/videos/shengmo-breeze-tts2.mp4" type="video/mp4" />
+                    您的浏览器暂不支持 HTML5 视频播放。
+                  </video>
+
+                  <div class="video-poster-overlay" data-overlay-for="video-shengmo">
+                    <img src="assets/posters/shengmo-breeze-tts2.jpg" alt="《声墨画卷》封面" />
+                    <div class="overlay-gradient"></div>
+                    <button type="button" class="overlay-play-btn" data-play-target="video-shengmo" aria-label="播放《声墨画卷》">
+                      <span class="play-circle">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"></polygon></svg>
+                      </span>
+                      <span class="play-text">播放完整作品 · 03:54</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Interactive Chapter Stills -->
+                <div class="chapters-block">
+                  <div class="chapters-header">
+                    <span class="chapters-label">精彩分镜直达</span>
+                    <button type="button" class="theater-btn" data-theater-work="shengmo">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                      </svg>
+                      <span>影院模式观看</span>
+                    </button>
+                  </div>
+                  <div class="chapters-grid">
+                    <button type="button" class="chapter-card" data-seek-video="video-shengmo" data-time="2">
+                      <div class="chapter-thumb">
+                        <img src="assets/stills/shengmo_01.jpg" alt="声墨开卷" loading="lazy" />
+                        <span class="chapter-time mono">00:02</span>
+                      </div>
+                      <span class="chapter-title">声墨开卷 · AI 自白</span>
+                    </button>
+                    <button type="button" class="chapter-card" data-seek-video="video-shengmo" data-time="60">
+                      <div class="chapter-thumb">
+                        <img src="assets/stills/shengmo_02.jpg" alt="凭文造声" loading="lazy" />
+                        <span class="chapter-time mono">01:00</span>
+                      </div>
+                      <span class="chapter-title">凭文造声 · 花旦掌柜</span>
+                    </button>
+                    <button type="button" class="chapter-card" data-seek-video="video-shengmo" data-time="100">
+                      <div class="chapter-thumb">
+                        <img src="assets/stills/shengmo_03.jpg" alt="九秒声纹拓印" loading="lazy" />
+                        <span class="chapter-time mono">01:40</span>
+                      </div>
+                      <span class="chapter-title">声纹拓印 · 九秒克隆</span>
+                    </button>
+                    <button type="button" class="chapter-card" data-seek-video="video-shengmo" data-time="168">
+                      <div class="chapter-thumb">
+                        <img src="assets/stills/shengmo_04.jpg" alt="本地显存实测" loading="lazy" />
+                        <span class="chapter-time mono">02:48</span>
+                      </div>
+                      <span class="chapter-title">本地实测 · 7.7G 显存</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Editorial Narrative Column -->
+              <div class="work-info-col">
+                <h3 class="work-title">《声墨画卷》<span class="work-subtitle-inline">Breeze TTS 2 开源语音视觉志</span></h3>
+                <blockquote class="work-quote">
+                  「这卷画轴里，你听到的每一句旁白，其实都是我念的。」
+                </blockquote>
+
+                <p class="work-description">
+                  一部将<strong>前沿 AI 语音工程实测</strong>融入<strong>东方宣纸水墨美学</strong>的元叙事技术短片。全片以第一人称视角展开，完整呈现了 30 亿参数开源语音大模型 <strong>Breeze TTS 2</strong> 在消费级本机显卡（RTX 4060）上的本地化部署与应用——不仅旁白、六重角色演绎由模型逐卷生成，连 84 BPM 古筝与箫声配乐也由代码程序化合成，背景五声和声更是直接采样自模型发声。
+                </p>
+
+                <div class="highlights-box">
+                  <h4 class="box-title">作品核心亮点</h4>
+                  <ul class="highlights-list">
+                    <li><strong>文生音色（Voice Design）</strong>：无需样本录音，仅凭一行墨字描述即可凭空造出娇俏花旦、豪爽老掌柜等鲜活声线。</li>
+                    <li><strong>九秒零样本拓印与情绪导演</strong>：9 秒真声即可完整克隆声韵，并精准演绎同一句台词的狂喜、委屈落泪与阴森低语三重反差，自然融入 <code>[笑]</code>、轻叹等副语言细节。</li>
+                    <li><strong>数据可视化与工程硬实力</strong>：以水墨声波、极简排行图、40ms 响应标尺及 7.7GB/12GB 显存可视化拆解推理性能，并在结尾以“君子之约”探讨开源与声音克隆伦理边界。</li>
+                  </ul>
+                </div>
+
+                <div class="spec-grid">
+                  <div class="spec-cell">
+                    <span class="spec-k">核心模型</span>
+                    <span class="spec-v mono">Breeze TTS 2 (3B)</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="spec-k">本地算力</span>
+                    <span class="spec-v mono">RTX 4060 · 7.7G VRAM</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="spec-k">配乐制作</span>
+                    <span class="spec-v">84 BPM 代码合成古筝与箫</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="spec-k">视觉风格</span>
+                    <span class="spec-v">宣纸水墨 · 声纹数据可视化</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== WORK 02: 2008·隔街陌生人 ==================== -->
+          <article class="work-showcase reveal" id="work-xuanyi" data-category="screenlife" data-theme="crt">
+            <div class="work-top-meta">
+              <div class="work-index-group">
+                <span class="work-num mono">ARCHIVE 02</span>
+                <span class="work-category-pill pill-crt">Screenlife 复古桌面电影 · 心理悬疑</span>
+                <span class="playing-indicator" data-playing-for="video-xuanyi">
+                  <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                  正在放映
+                </span>
+              </div>
+              <div class="work-specs mono">
+                <span>1440×1080 · 4:3</span>
+                <span>60 FPS</span>
+                <span>05:00</span>
+              </div>
+            </div>
+
+            <div class="work-main-grid is-reversed">
+              <!-- Embedded Video Stage (Authentic 4:3 CRT Framing) -->
+              <div class="work-media-col">
+                <div class="crt-shell">
+                  <div class="video-stage ratio-4-3" data-stage-id="video-xuanyi">
+                    <video
+                      id="video-xuanyi"
+                      class="work-video"
+                      controls
+                      preload="none"
+                      poster="assets/posters/xuanyi-2008.jpg"
+                      playsinline
+                    >
+                      <source src="assets/videos/xuanyi-2008.mp4" type="video/mp4" />
+                      您的浏览器暂不支持 HTML5 视频播放。
+                    </video>
+
+                    <div class="video-poster-overlay" data-overlay-for="video-xuanyi">
+                      <img src="assets/posters/xuanyi-2008.jpg" alt="《2008年11月21日 23:29》封面" />
+                      <div class="overlay-gradient"></div>
+                      <button type="button" class="overlay-play-btn" data-play-target="video-xuanyi" aria-label="播放《2008年11月21日 23:29》">
+                        <span class="play-circle">
+                          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"></polygon></svg>
+                        </span>
+                        <span class="play-text">播放完整短片 · 05:00</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Interactive Chapter Stills -->
+                <div class="chapters-block">
+                  <div class="chapters-header">
+                    <span class="chapters-label">悬疑节点直达</span>
+                    <button type="button" class="theater-btn" data-theater-work="xuanyi">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                      </svg>
+                      <span>影院模式观看</span>
+                    </button>
+                  </div>
+                  <div class="chapters-grid">
+                    <button type="button" class="chapter-card" data-seek-video="video-xuanyi" data-time="16">
+                      <div class="chapter-thumb ratio-thumb-4-3">
+                        <img src="assets/stills/xuanyi_01.jpg" alt="深夜XP桌面" loading="lazy" />
+                        <span class="chapter-time mono">00:16</span>
+                      </div>
+                      <span class="chapter-title">2008 深夜 · XP 桌面</span>
+                    </button>
+                    <button type="button" class="chapter-card" data-seek-video="video-xuanyi" data-time="78">
+                      <div class="chapter-thumb ratio-thumb-4-3">
+                        <img src="assets/stills/xuanyi_02.jpg" alt="陌生人窗外照片" loading="lazy" />
+                        <span class="chapter-time mono">01:18</span>
+                      </div>
+                      <span class="chapter-title">匿名来信 · 窗外惊魂</span>
+                    </button>
+                    <button type="button" class="chapter-card" data-seek-video="video-xuanyi" data-time="153">
+                      <div class="chapter-thumb ratio-thumb-4-3">
+                        <img src="assets/stills/xuanyi_03.jpg" alt="QQ空间确认身份" loading="lazy" />
+                        <span class="chapter-time mono">02:33</span>
+                      </div>
+                      <span class="chapter-title">空间溯源 · 对面 401</span>
+                    </button>
+                    <button type="button" class="chapter-card" data-seek-video="video-xuanyi" data-time="216">
+                      <div class="chapter-thumb ratio-thumb-4-3">
+                        <img src="assets/stills/xuanyi_04.jpg" alt="惊魂三分钟" loading="lazy" />
+                        <span class="chapter-time mono">03:36</span>
+                      </div>
+                      <span class="chapter-title">屏光之下 · 惊魂三分钟</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Editorial Narrative Column -->
+              <div class="work-info-col">
+                <h3 class="work-title">《2008年11月21日 23:29》<span class="work-subtitle-inline">复古桌面悬疑短片</span></h3>
+                <blockquote class="work-quote quote-crt">
+                  「隔着一条街的陌生人，救了那晚没回头的我。」
+                </blockquote>
+
+                <p class="work-description">
+                  一部高度还原 2008 年互联网记忆的 <strong>Screenlife（桌面电影）悬疑短片</strong>。全片在原生 <strong>4:3 比例、60 帧</strong>的 Windows XP 屏幕内完成全部叙事：主人公林宇深夜独处刷着魔兽世界 2.43 百度贴吧、与网吧好友聊 QQ，却突然收到陌生人发来的一张窗外夜景照片——放大后赫然看见黑影正顺着空调外机翻入自家阳台，甚至已悄然站立在自己身后……
+                </p>
+
+                <div class="highlights-box">
+                  <h4 class="box-title">叙事与制作亮点</h4>
+                  <ul class="highlights-list">
+                    <li><strong>像素级 2008 年代复刻</strong>：从 XP 开机蓝天草地、QQ 2008 经典消息窗口、IE6 魔兽世界贴吧到 QQ 空间日志与 Windows 图片查看器，每一处界面交互细节都极具真实质感。</li>
+                    <li><strong>桌面镜头推拉与心理压迫感</strong>：打破静态录屏的呆板，以 60fps 丝滑局部运镜聚焦照片放大、键盘敲击与聊天框文字变化；在“千万别回头、假装打字稳住歹徒”的黄金三分钟内把张力推向顶峰。</li>
+                    <li><strong>克制而沉浸的声景设计</strong>：将经典 XP 开机音、QQ 咳嗽提示音、急促打字声、低频悬疑配乐与人物内心低语层层叠加，直至破门警笛划破寂静。</li>
+                  </ul>
+                </div>
+
+                <div class="spec-grid">
+                  <div class="spec-cell">
+                    <span class="spec-k">画幅与帧率</span>
+                    <span class="spec-v mono">1440×1080 (4:3) · 60fps</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="spec-k">叙事形式</span>
+                    <span class="spec-v">Screenlife 桌面视角电影</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="spec-k">时代舞台</span>
+                    <span class="spec-v mono">Windows XP · QQ2008 · IE6</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="spec-k">音频规格</span>
+                    <span class="spec-v mono">AAC 48kHz Stereo · 05:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== WORK 03: 这里是山东 ==================== -->
+          <article class="work-showcase reveal" id="work-shandong" data-category="culture" data-theme="amber">
+            <div class="work-top-meta">
+              <div class="work-index-group">
+                <span class="work-num mono">ARCHIVE 03</span>
+                <span class="work-category-pill pill-amber">地域文化短片 · 几何圆弧匹配剪辑</span>
+                <span class="playing-indicator" data-playing-for="video-shandong">
+                  <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                  正在放映
+                </span>
+              </div>
+              <div class="work-specs mono">
+                <span>1920×1080 · 16:9</span>
+                <span>30 FPS</span>
+                <span>00:19</span>
+              </div>
+            </div>
+
+            <div class="work-main-grid">
+              <!-- Embedded Video Stage -->
+              <div class="work-media-col">
+                <div class="video-stage ratio-16-9" data-stage-id="video-shandong">
+                  <video
+                    id="video-shandong"
+                    class="work-video"
+                    controls
+                    preload="none"
+                    poster="assets/posters/shandong-arcs.jpg"
+                    playsinline
+                  >
+                    <source src="assets/videos/shandong-arcs.mp4" type="video/mp4" />
+                    您的浏览器暂不支持 HTML5 视频播放。
+                  </video>
+
+                  <div class="video-poster-overlay" data-overlay-for="video-shandong">
+                    <img src="assets/posters/shandong-arcs.jpg" alt="《这里是山东》封面" />
+                    <div class="overlay-gradient"></div>
+                    <button type="button" class="overlay-play-btn" data-play-target="video-shandong" aria-label="播放《这里是山东》">
+                      <span class="play-circle">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"></polygon></svg>
+                      </span>
+                      <span class="play-text">播放视觉短片 · 00:19</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Interactive Chapter Stills -->
+                <div class="chapters-block">
+                  <div class="chapters-header">
+                    <span class="chapters-label">代表圆弧瞬间</span>
+                    <button type="button" class="theater-btn" data-theater-work="shandong">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                      </svg>
+                      <span>影院模式观看</span>
+                    </button>
+                  </div>
+                  <div class="chapters-grid">
+                    <button type="button" class="chapter-card" data-seek-video="video-shandong" data-time="0">
+                      <div class="chapter-thumb">
+                        <img src="assets/stills/shandong_01.jpg" alt="黄河入海口" loading="lazy" />
+                        <span class="chapter-time mono">00:00</span>
+                      </div>
+                      <span class="chapter-title">黄河入海口</span>
+                    </button>
+                    <button type="button" class="chapter-card" data-seek-video="video-shandong" data-time="3">
+                      <div class="chapter-thumb">
+                        <img src="assets/stills/shandong_02.jpg" alt="烟台南山大佛" loading="lazy" />
+                        <span class="chapter-time mono">00:03</span>
+                      </div>
+                      <span class="chapter-title">烟台南山大佛</span>
+                    </button>
+                    <button type="button" class="chapter-card" data-seek-video="video-shandong" data-time="9">
+                      <div class="chapter-thumb">
+                        <img src="assets/stills/shandong_03.jpg" alt="鲁西平原麦收弧线" loading="lazy" />
+                        <span class="chapter-time mono">00:09</span>
+                      </div>
+                      <span class="chapter-title">鲁西麦收弧线</span>
+                    </button>
+                    <button type="button" class="chapter-card" data-seek-video="video-shandong" data-time="16">
+                      <div class="chapter-thumb">
+                        <img src="assets/stills/shandong_04.jpg" alt="这里是山东" loading="lazy" />
+                        <span class="chapter-time mono">00:16</span>
+                      </div>
+                      <span class="chapter-title">泰山朝阳 · 山东</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Editorial Narrative Column -->
+              <div class="work-info-col">
+                <h3 class="work-title">《弧线里的山东》<span class="work-subtitle-inline">18 镜几何圆弧匹配剪辑</span></h3>
+                <blockquote class="work-quote quote-amber">
+                  「一道圆弧，十九秒，串起山海风物与齐鲁烟火。」
+                </blockquote>
+
+                <p class="work-description">
+                  一部高密度节奏感的地域文化视觉短片。作品以<strong>画面下方的统一圆弧构图</strong>作为视觉锚点，在短短 <strong>19 秒内完成 18 组精准匹配剪辑（Match-Cut）</strong>，将齐鲁大地的自然奇观、非遗匠艺、丰饶物产与市井美食无缝衔接，最终以泰山朝阳与黄河入海口的壮阔弧线首尾呼应，定格「这里是山东」。
+                </p>
+
+                <!-- Interactive 18-Shot Arc Index -->
+                <div class="arc-index-box">
+                  <div class="arc-index-head">
+                    <h4 class="box-title">18 镜圆弧风物图谱 <span class="arc-hint">（点击任意风物跳转对应帧）</span></h4>
+                  </div>
+                  <div class="arc-tags" id="shandongArcTags">
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="0.2">01 黄河入海口</button>
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="1.1">02 济南大明湖荷花</button>
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="2.1">03 青岛啤酒</button>
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="3.1">04 烟台南山大佛</button>
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="4.1">05 菏泽牡丹</button>
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="5.1">06 潍坊风筝</button>
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="6.1">07 周村烧饼</button>
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="7.1">08 济南油旋</button>
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="8.1">09 青州红丝砚</button>
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="9.1">10 鲁西平原麦收</button>
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="10.1">11 章丘铁锅</button>
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="11.1">12 烟台樱桃</button>
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="12.1">13 博山陶瓷</button>
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="13.1">14 临沭柳编</button>
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="14.1">15 沾化冬枣</button>
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="15.1">16 淄博陶瓷</button>
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="16.1">17 这里是</button>
+                    <button type="button" class="arc-pill" data-seek-video="video-shandong" data-time="17.2">18 山东</button>
+                  </div>
+                </div>
+
+                <div class="spec-grid">
+                  <div class="spec-cell">
+                    <span class="spec-k">剪辑手法</span>
+                    <span class="spec-v">几何圆弧匹配转场（Match-Cut）</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="spec-k">镜头密度</span>
+                    <span class="spec-v mono">18 SHOTS / 19.2s</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="spec-k">画幅规格</span>
+                    <span class="spec-v mono">1920×1080 · 30fps</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="spec-k">叙事结构</span>
+                    <span class="spec-v">黄河入海口首尾闭环</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creative Philosophy / Craft Pillars -->
+    <section class="section craft-section" id="craft">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-kicker mono">METHODOLOGY · INTERDISCIPLINARY CRAFT</p>
+            <h2 class="section-title">技术理性与影像诗性的交汇</h2>
+            <p class="section-subtitle">
+              数据科学赋予作品严谨的结构与工具生产力，视听叙事赋予冷硬算法以温度和呼吸感。
+            </p>
+          </div>
+        </div>
+
+        <div class="craft-grid">
+          <div class="craft-card reveal">
+            <span class="craft-num mono">01</span>
+            <h3>AI 工程与本地模型部署</h3>
+            <p>
+              立足<strong>数据科学与大数据技术</strong>专业背景，熟练开展开源 AI 模型的本地推理、显存性能调优与工程管线搭建，能够将前沿语音/多模态模型直接转化为可落地的创意内容生产力。
+            </p>
+            <div class="craft-tags mono">
+              <span>Python</span><span>Local LLM/TTS</span><span>VRAM 优化</span><span>数据可视化</span>
+            </div>
+          </div>
+
+          <div class="craft-card reveal">
+            <span class="craft-num mono">02</span>
+            <h3>程序化视听与美学构建</h3>
+            <p>
+              不止于调用现成模板，更追求用代码驱动视觉与声音——无论是水墨卷轴里的动态声波、84 BPM 代码合成古筝与箫声，还是 1:1 复刻千禧年末 Windows XP 交互生态，都体现对细节的极致掌控。
+            </p>
+            <div class="craft-tags mono">
+              <span>动态图形</span><span>音频合成</span><span>UI 叙事复刻</span><span>东方视觉</span>
+            </div>
+          </div>
+
+          <div class="craft-card reveal">
+            <span class="craft-num mono">03</span>
+            <h3>高张力导演与节奏剪辑</h3>
+            <p>
+              既能驾驭 5 分钟 Screenlife 悬疑短片的心理节奏铺陈与 60fps 镜头运镜，也能在 19 秒内通过 18 个几何圆弧匹配转场凝练一省风物，兼顾长叙事张力与短视频传播效率。
+            </p>
+            <div class="craft-tags mono">
+              <span>Screenlife</span><span>Match-Cut</span><span>声景设计</span><span>分镜导演</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid reveal">
+        <div class="about-card-left">
+          <div class="about-monogram" aria-hidden="true">
+            <span class="monogram-char">高</span>
+            <span class="monogram-ring"></span>
+          </div>
+          <div class="about-identity">
+            <p class="mono about-role">PORTFOLIO CREATOR</p>
+            <h2>高江涛</h2>
+            <p class="about-major">数据科学与大数据技术</p>
+          </div>
+
+          <dl class="about-facts">
+            <div class="fact-row">
+              <dt>专业方向</dt>
+              <dd>数据科学与大数据技术</dd>
+            </div>
+            <div class="fact-row">
+              <dt>创作领域</dt>
+              <dd>AIGC 创意影像 · 桌面电影 · 视觉叙事</dd>
+            </div>
+            <div class="fact-row">
+              <dt>技术特长</dt>
+              <dd>开源模型本地部署 · 代码视听生成 · 数据可视化</dd>
+            </div>
+            <div class="fact-row">
+              <dt>联系邮箱</dt>
+              <dd><a href="mailto:2544476668@qq.com" class="mono link-underline">2544476668@qq.com</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="about-card-right">
+          <p class="section-kicker mono">ABOUT ME · 个人自述</p>
+          <h3 class="about-heading">在数据、算法与影像之间，<br />搭建有温度的表达桥梁。</h3>
+          <p class="about-para">
+            你好，我是<strong>高江涛</strong>，就读于<strong>数据科学与大数据技术</strong>专业。在系统学习数据处理、机器学习与工程开发的同时，我始终对电影叙事、声音美学与视觉设计怀有深厚热情。
+          </p>
+          <p class="about-para">
+            对我而言，大数据与人工智能并非远离生活的概念，而是当代创作者最迷人的新画笔。在《声墨画卷》中，我用本地显卡和代码把开源语音模型的技术评测谱写成一卷东方水墨；在《2008年11月21日 23:29》中，我尝试以纯电脑桌面语言探索 60 帧悬疑叙事的边界；在《弧线里的山东》里，我用几何视觉规律串联起齐鲁大地的文化脉络。
+          </p>
+          <p class="about-para">
+            无论是技术科普、AIGC 创意短片、品牌文化视觉还是数据叙事项目，我都期待与你展开深入交流与合作。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-content">
+            <p class="section-kicker mono">GET IN TOUCH · 欢迎交流与合作</p>
+            <h2 class="contact-title">期待与你共创下一部好作品</h2>
+            <p class="contact-desc">
+              如果你对我的作品、技术实现细节感兴趣，或有项目合作、实习交流与创意制作需求，欢迎随时通过邮件联系我。
+            </p>
+          </div>
+
+          <div class="contact-actions-box">
+            <div class="contact-email-display">
+              <span class="contact-email-label mono">DIRECT EMAIL</span>
+              <a href="mailto:2544476668@qq.com" class="contact-email-address mono">2544476668@qq.com</a>
+            </div>
+            <div class="contact-btn-row">
+              <a href="mailto:2544476668@qq.com?subject=%E4%BD%9C%E5%93%81%E9%9B%86%E4%BA%A4%E6%B5%81%E4%B8%8E%E5%90%88%E4%BD%9C%20-%20%E9%AB%98%E6%B1%9F%E6%B6%9B" class="btn btn-primary">
+                <span>发送邮件</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </a>
+              <button type="button" class="btn btn-ghost copy-email-btn" data-email="2544476668@qq.com">
+                <span>一键复制邮箱</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-seal seal-sm" aria-hidden="true">高</span>
+        <span>© 2026 高江涛 · 数据科学与大数据技术 · 个人作品集</span>
+      </div>
+      <div class="footer-right mono">
+        <span>2544476668@qq.com</span>
+        <a href="#top" class="back-top">返回顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Theater Darkroom Modal -->
+  <div class="theater-modal" id="theaterModal" role="dialog" aria-modal="true" aria-labelledby="theaterTitle" hidden>
+    <div class="theater-backdrop" id="theaterBackdrop"></div>
+    <div class="theater-dialog">
+      <div class="theater-bar">
+        <div class="theater-bar-left">
+          <span class="theater-tag mono" id="theaterTag">ARCHIVE 01</span>
+          <h3 class="theater-title" id="theaterTitle">作品影院放映</h3>
+        </div>
+        <div class="theater-bar-right">
+          <span class="theater-shortcuts mono">Space 播放/暂停 · ←/→ 快进退 · Esc 退出</span>
+          <button type="button" class="theater-close" id="theaterClose" aria-label="关闭影院模式">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="theater-player-wrap" id="theaterPlayerWrap">
+        <video id="theaterVideo" class="theater-video" controls playsinline></video>
+      </div>
+
+      <div class="theater-footer">
+        <div class="theater-chapters" id="theaterChapters"></div>
+        <p class="theater-caption" id="theaterCaption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
