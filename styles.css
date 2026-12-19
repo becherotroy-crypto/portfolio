@@ -125,6 +125,27 @@ body[data-ambient="amber"] .ambient-glow {
     radial-gradient(55% 45% at 50% 95%, rgba(214, 167, 92, 0.07) 0%, transparent 70%);
 }
 
+body[data-ambient="battle"] .ambient-glow {
+  background:
+    radial-gradient(62% 48% at 78% 14%, rgba(44, 178, 255, 0.17) 0%, transparent 65%),
+    radial-gradient(50% 44% at 15% 22%, rgba(214, 82, 54, 0.11) 0%, transparent 65%),
+    radial-gradient(55% 45% at 50% 95%, rgba(44, 178, 255, 0.07) 0%, transparent 70%);
+}
+
+body[data-ambient="morning"] .ambient-glow {
+  background:
+    radial-gradient(62% 48% at 78% 14%, rgba(235, 188, 96, 0.16) 0%, transparent 65%),
+    radial-gradient(50% 44% at 15% 22%, rgba(102, 184, 152, 0.11) 0%, transparent 65%),
+    radial-gradient(55% 45% at 50% 95%, rgba(235, 188, 96, 0.06) 0%, transparent 70%);
+}
+
+body[data-ambient="comic"] .ambient-glow {
+  background:
+    radial-gradient(62% 48% at 78% 14%, rgba(242, 134, 48, 0.18) 0%, transparent 65%),
+    radial-gradient(50% 44% at 15% 22%, rgba(56, 152, 236, 0.11) 0%, transparent 65%),
+    radial-gradient(55% 45% at 50% 95%, rgba(242, 134, 48, 0.07) 0%, transparent 70%);
+}
+
 .film-grain {
   position: fixed;
   inset: 0;
@@ -594,7 +615,7 @@ body[data-ambient="amber"] .ambient-glow {
   color: var(--bg-obsidian);
 }
 
-/* Switcher Bar */
+/* Switcher Bar (3x2 Grid for 6 Works) */
 .reel-switcher {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -605,39 +626,46 @@ body[data-ambient="amber"] .ambient-glow {
 .switcher-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 13px 15px;
+  gap: 9px;
+  padding: 10px 13px;
   text-align: left;
   position: relative;
   border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
   transition: background 0.25s ease;
 }
 
-.switcher-item:last-child {
+.switcher-item:nth-child(3n) {
   border-right: none;
+}
+
+.switcher-item:nth-last-child(-n + 3) {
+  border-bottom: none;
 }
 
 .switcher-item::before {
   content: "";
   position: absolute;
-  top: 0;
   left: 0;
-  right: 0;
-  height: 2px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
   background: transparent;
-  transition: background 0.3s ease;
+  transition: background 0.25s ease;
 }
 
 .switcher-item:hover {
-  background: rgba(244, 239, 230, 0.035);
+  background: rgba(244, 239, 230, 0.04);
 }
 
 .switcher-item.is-active {
-  background: rgba(244, 239, 230, 0.055);
+  background: rgba(214, 167, 92, 0.09);
+  box-shadow: inset 0 0 0 1px rgba(214, 167, 92, 0.28);
 }
 
 .switcher-item.is-active::before {
-  background: linear-gradient(90deg, var(--accent-vermilion), var(--accent-gold));
+  background: linear-gradient(180deg, var(--accent-vermilion), var(--accent-gold));
 }
 
 .switcher-num {
@@ -758,13 +786,15 @@ body[data-ambient="amber"] .ambient-glow {
   border-radius: 999px;
   font-size: 0.84rem;
   color: var(--ink-secondary);
-  transition: all 0.25s ease;
+  transition: background-color 0.16s ease, color 0.16s ease;
+  white-space: nowrap;
 }
 
 .filter-btn span {
   opacity: 0.7;
   margin-left: 4px;
   font-size: 0.76rem;
+  pointer-events: none;
 }
 
 .filter-btn:hover {
@@ -850,6 +880,24 @@ body[data-ambient="amber"] .ambient-glow {
   border: 1px solid rgba(214, 167, 92, 0.34);
 }
 
+.pill-battle {
+  color: #8dd6ff;
+  background: rgba(44, 178, 255, 0.15);
+  border: 1px solid rgba(44, 178, 255, 0.36);
+}
+
+.pill-morning {
+  color: #9ce0be;
+  background: rgba(96, 196, 148, 0.14);
+  border: 1px solid rgba(96, 196, 148, 0.34);
+}
+
+.pill-comic {
+  color: #ffbe7a;
+  background: rgba(242, 134, 48, 0.16);
+  border: 1px solid rgba(242, 134, 48, 0.38);
+}
+
 .playing-indicator {
   display: none;
   align-items: center;
@@ -914,6 +962,10 @@ body[data-ambient="amber"] .ambient-glow {
 
 .work-main-grid.is-reversed {
   grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.12fr);
+}
+
+.work-main-grid.is-reversed.is-widescreen {
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.24fr);
 }
 
 .work-main-grid.is-reversed .work-media-col {
@@ -1185,9 +1237,53 @@ body[data-ambient="amber"] .ambient-glow {
   background: rgba(90, 148, 214, 0.08);
 }
 
+.work-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dual-compare-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 999px;
+  color: var(--accent-gold);
+  background: rgba(214, 167, 92, 0.1);
+  border: 1px solid rgba(214, 167, 92, 0.32);
+  white-space: nowrap;
+  margin-top: 4px;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.dual-compare-link:hover {
+  background: rgba(214, 167, 92, 0.2);
+  border-color: rgba(214, 167, 92, 0.6);
+  transform: translateY(-1px);
+}
+
 .work-quote.quote-amber {
   border-left-color: var(--accent-gold);
   background: rgba(214, 167, 92, 0.08);
+}
+
+.work-quote.quote-battle {
+  border-left-color: #2cb2ff;
+  background: rgba(44, 178, 255, 0.08);
+}
+
+.work-quote.quote-morning {
+  border-left-color: #60c494;
+  background: rgba(96, 196, 148, 0.08);
+}
+
+.work-quote.quote-comic {
+  border-left-color: #f28630;
+  background: rgba(242, 134, 48, 0.09);
 }
 
 .work-description {
@@ -1798,6 +1894,7 @@ body[data-ambient="amber"] .ambient-glow {
   .hero-grid,
   .work-main-grid,
   .work-main-grid.is-reversed,
+  .work-main-grid.is-reversed.is-widescreen,
   .about-grid,
   .contact-panel {
     grid-template-columns: 1fr;
@@ -1831,15 +1928,21 @@ body[data-ambient="amber"] .ambient-glow {
   }
 
   .reel-switcher {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .switcher-item {
-    border-right: none;
+  .switcher-item,
+  .switcher-item:nth-child(3n),
+  .switcher-item:nth-last-child(-n + 3) {
+    border-right: 1px solid var(--border-subtle);
     border-bottom: 1px solid var(--border-subtle);
   }
 
-  .switcher-item:last-child {
+  .switcher-item:nth-child(2n) {
+    border-right: none;
+  }
+
+  .switcher-item:nth-last-child(-n + 2) {
     border-bottom: none;
   }
 

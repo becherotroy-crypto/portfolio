@@ -66,6 +66,66 @@
         { label: "00:16 泰山朝阳 · 这里是山东", time: 16 },
       ],
     },
+    {
+      key: "dongbei",
+      videoId: "video-dongbei",
+      sectionId: "work-dongbei",
+      ambient: "battle",
+      tag: "ARCHIVE 04 · AI 热血战斗漫改",
+      spec: "848×480 · 24FPS · 00:30",
+      title: "《东北往事 · 热血漫改》刘海柱硬核激战",
+      shortDesc: "草帽刘海柱手握巨型扳手、蓝焰觉醒硬刚武装色巨拳的跨次元热血战斗番。",
+      poster: "assets/posters/dongbei-battle.jpg",
+      src: "assets/videos/dongbei-battle.mp4",
+      caption: "本土经典影视文化符号 × 日系少年漫战斗演出，30 秒完成起承转合高燃反杀。",
+      chapters: [
+        { label: "00:01 草帽发难·硬刚恶霸", time: 1 },
+        { label: "00:10 红砖厂门·贴身激战", time: 10 },
+        { label: "00:19 武装霸气·巨拳压顶", time: 19 },
+        { label: "00:24 蓝焰觉醒·一扳破敌", time: 24 },
+        { label: "00:27 戴帽离场·名台词收尾", time: 27 },
+      ],
+    },
+    {
+      key: "healing",
+      videoId: "video-healing",
+      sectionId: "work-healing",
+      ambient: "morning",
+      tag: "ARCHIVE 05 · 同剧本双画风实验 A",
+      spec: "848×480 · 24FPS · 00:45",
+      title: "《早八极限踩点 · 光影治愈篇》青春日漫",
+      shortDesc: "柔和晨光校园电影质感演绎早八踩点极限狂奔，与 06 部构成双画风对照。",
+      poster: "assets/posters/zaoba-healing.jpg",
+      src: "assets/videos/zaoba-healing.mp4",
+      caption: "同剧本双画风对照实验 A（治愈系写实青春日漫风）——可与 06 暴走颜艺篇对照品鉴。",
+      chapters: [
+        { label: "00:00 晨光惊醒·飞身下床", time: 0 },
+        { label: "00:11 扶手滑降·偶遇宿管", time: 11 },
+        { label: "00:23 单车疾驰·咬包狂奔", time: 23 },
+        { label: "00:28 走廊偶遇保温杯教授", time: 28 },
+        { label: "00:39 极限飞扑·踩点入座", time: 39 },
+      ],
+    },
+    {
+      key: "comic",
+      videoId: "video-comic",
+      sectionId: "work-comic",
+      ambient: "comic",
+      tag: "ARCHIVE 06 · 同剧本双画风实验 B",
+      spec: "848×480 · 24FPS · 00:45",
+      title: "《早八极限踩点 · 暴走颜艺篇》手绘喜剧",
+      shortDesc: "蹬裂床板、扶手擦火、一口吞包唤白龙——同剧本 180° 暴走手绘颜艺重译。",
+      poster: "assets/posters/zaoba-comic.jpg",
+      src: "assets/videos/zaoba-comic.mp4",
+      caption: "同剧本双画风对照实验 B（粗线条手绘颜艺暴走风）——可与 05 光影治愈篇对照品鉴。",
+      chapters: [
+        { label: "00:00 闪电呆毛·惊醒炸床", time: 0 },
+        { label: "00:10 扶手擦火·暴走狂飙", time: 10 },
+        { label: "00:17 一口吞包·白龙过境", time: 17 },
+        { label: "00:25 偶遇教授·憋嘴鼓腮", time: 25 },
+        { label: "00:40 火焰箭矢破门·端坐发光", time: 40 },
+      ],
+    },
   ];
 
   const WORK_MAP = Object.fromEntries(WORKS.map((w) => [w.key, w]));
@@ -149,7 +209,15 @@
         heroPreviewVideo.src = work.src;
         heroPreviewVideo.dataset.loadedSrc = work.src;
       }
-      heroPreviewVideo.currentTime = work.key === "xuanyi" ? 176 : work.key === "shengmo" ? 5 : 0;
+      const previewMap = {
+        xuanyi: 176,
+        shengmo: 5,
+        shandong: 0,
+        dongbei: 20,
+        healing: 22,
+        comic: 10,
+      };
+      heroPreviewVideo.currentTime = previewMap[work.key] ?? 0;
       heroPreviewVideo
         .play()
         .then(() => {
@@ -193,7 +261,9 @@
       workCards.forEach((card) => {
         const match = filter === "all" || card.dataset.category === filter;
         card.classList.toggle("is-hidden", !match);
-        if (!match) {
+        if (match) {
+          card.classList.add("is-visible");
+        } else {
           const v = card.querySelector("video");
           if (v && !v.paused) v.pause();
         }
@@ -439,7 +509,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // Smooth scroll reveal
+  // Smooth scroll reveal (generous rootMargin so anchor jumps & filtered cards appear immediately)
   const revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
@@ -451,10 +521,20 @@
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.01, rootMargin: "140px 0px 140px 0px" }
     );
     revealEls.forEach((el) => observer.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
+
+  // Ensure hash/anchor jumps immediately reveal target & surrounding sections
+  window.addEventListener("hashchange", () => {
+    const id = window.location.hash.slice(1);
+    const target = id ? document.getElementById(id) : null;
+    if (target) {
+      target.classList.add("is-visible");
+      target.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+    }
+  });
 })();
