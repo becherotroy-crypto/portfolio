@@ -126,6 +126,26 @@
         { label: "00:40 火焰箭矢破门·端坐发光", time: 40 },
       ],
     },
+    {
+      key: "xiaban",
+      videoId: "video-xiaban",
+      sectionId: "work-xiaban",
+      ambient: "neon",
+      tag: "ARCHIVE 07 · 霓虹色彩叙事短片",
+      spec: "848×480 · 24FPS · 00:45",
+      title: "《18:00 · 准点下班逃亡》霓虹职场狂奔",
+      shortDesc: "从青红刺眼的 DEADLINE 工位冲进暴雨霓虹，只为推开暖黄家门那一口冰饮自由。",
+      poster: "assets/posters/xiaban-1800.jpg",
+      src: "assets/videos/xiaban-1800.mp4",
+      caption: "CMY 霓虹冷调 → 琥珀暖黄归家色彩叙事，广角鱼眼 × 三段式电音/留白/Lo-Fi 声景。",
+      chapters: [
+        { label: "00:00 18:00 准点逃离工位", time: 0 },
+        { label: "00:10 鱼眼隧道·跃闸追地铁", time: 10 },
+        { label: "00:15 静默车厢·霓虹空眸", time: 15 },
+        { label: "00:25 便利店三色冰饮", time: 25 },
+        { label: "00:36 暖黄归家·沙发畅饮", time: 36 },
+      ],
+    },
   ];
 
   const WORK_MAP = Object.fromEntries(WORKS.map((w) => [w.key, w]));
@@ -216,6 +236,7 @@
         dongbei: 20,
         healing: 22,
         comic: 10,
+        xiaban: 10,
       };
       heroPreviewVideo.currentTime = previewMap[work.key] ?? 0;
       heroPreviewVideo

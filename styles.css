@@ -146,6 +146,13 @@ body[data-ambient="comic"] .ambient-glow {
     radial-gradient(55% 45% at 50% 95%, rgba(242, 134, 48, 0.07) 0%, transparent 70%);
 }
 
+body[data-ambient="neon"] .ambient-glow {
+  background:
+    radial-gradient(62% 48% at 78% 14%, rgba(236, 56, 158, 0.17) 0%, transparent 65%),
+    radial-gradient(50% 44% at 15% 22%, rgba(42, 202, 224, 0.12) 0%, transparent 65%),
+    radial-gradient(55% 45% at 50% 95%, rgba(235, 168, 72, 0.08) 0%, transparent 70%);
+}
+
 .film-grain {
   position: fixed;
   inset: 0;
@@ -639,8 +646,27 @@ body[data-ambient="comic"] .ambient-glow {
   border-right: none;
 }
 
-.switcher-item:nth-last-child(-n + 3) {
+.switcher-item-featured {
+  grid-column: 1 / -1;
+  border-right: none;
   border-bottom: none;
+  background: linear-gradient(90deg, rgba(236, 56, 158, 0.06), rgba(42, 202, 224, 0.04));
+}
+
+.switcher-item-featured .switcher-text {
+  flex: 1;
+}
+
+.switcher-new-badge {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: #ff9fd6;
+  background: rgba(236, 56, 158, 0.18);
+  border: 1px solid rgba(236, 56, 158, 0.42);
+  flex-shrink: 0;
 }
 
 .switcher-item::before {
@@ -896,6 +922,12 @@ body[data-ambient="comic"] .ambient-glow {
   color: #ffbe7a;
   background: rgba(242, 134, 48, 0.16);
   border: 1px solid rgba(242, 134, 48, 0.38);
+}
+
+.pill-neon {
+  color: #ff9bd3;
+  background: rgba(236, 56, 158, 0.16);
+  border: 1px solid rgba(236, 56, 158, 0.4);
 }
 
 .playing-indicator {
@@ -1284,6 +1316,11 @@ body[data-ambient="comic"] .ambient-glow {
 .work-quote.quote-comic {
   border-left-color: #f28630;
   background: rgba(242, 134, 48, 0.09);
+}
+
+.work-quote.quote-neon {
+  border-left-color: #ec389e;
+  background: linear-gradient(90deg, rgba(236, 56, 158, 0.1), rgba(42, 202, 224, 0.05));
 }
 
 .work-description {
@@ -1932,17 +1969,17 @@ body[data-ambient="comic"] .ambient-glow {
   }
 
   .switcher-item,
-  .switcher-item:nth-child(3n),
-  .switcher-item:nth-last-child(-n + 3) {
+  .switcher-item:nth-child(3n) {
     border-right: 1px solid var(--border-subtle);
     border-bottom: 1px solid var(--border-subtle);
   }
 
-  .switcher-item:nth-child(2n) {
+  .switcher-item:nth-child(2n),
+  .switcher-item-featured {
     border-right: none;
   }
 
-  .switcher-item:nth-last-child(-n + 2) {
+  .switcher-item-featured {
     border-bottom: none;
   }
 
